@@ -1,8 +1,11 @@
 # syntax=docker/dockerfile:1
 
-# --- Dependencies (production) ---
-FROM node:22-bookworm-slim AS deps
+# --- Shared base ---
+FROM node:22-bookworm-slim AS base
 WORKDIR /app
+
+# --- Dependencies (production) ---
+FROM base AS deps
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 make g++ \
@@ -12,8 +15,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 # --- Dependencies (including devDeps for local watch mode) ---
-FROM node:22-bookworm-slim AS deps-dev
-WORKDIR /app
+FROM base AS deps-dev
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 make g++ \
@@ -23,8 +25,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 # --- Development image (Neon Local via docker-compose.dev.yml) ---
-FROM node:22-bookworm-slim AS development
-WORKDIR /app
+FROM base AS development
 
 ENV NODE_ENV=development
 
@@ -38,8 +39,7 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 # --- Production image (Neon Cloud DATABASE_URL; no Neon Local) ---
-FROM node:22-bookworm-slim AS production
-WORKDIR /app
+FROM base AS production
 
 ENV NODE_ENV=production
 
