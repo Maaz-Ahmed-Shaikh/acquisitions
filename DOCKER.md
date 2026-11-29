@@ -107,6 +107,7 @@ Secrets are supplied only through environment variables / `env_file` — nothing
 | `Dockerfile` | Multi-stage: `development` (`npm run dev`) and `production` (`npm start`) |
 | `docker-compose.dev.yml` | `app` + `neon-local` |
 | `docker-compose.prod.yml` | `app` only |
+| `docker.sh` | One-command helper: `./docker.sh dev` or `./docker.sh prod` (creates env from example on first run, then compose up + migrate in dev) |
 
 `package.json` scripts:
 
@@ -118,6 +119,11 @@ Secrets are supplied only through environment variables / `env_file` — nothing
 ## Quick reference
 
 ```bash
+# Shortcut (preferred)
+./docker.sh dev    # Neon Local + app + migrate
+./docker.sh prod   # app → Neon Cloud
+
+# Or compose directly
 # Dev (Neon Local + app)
 cp .env.development.example .env.development   # edit secrets
 docker compose -f docker-compose.dev.yml --env-file .env.development up --build
