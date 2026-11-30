@@ -17,18 +17,16 @@ On a PR you should only see **ESLint & Prettier** and **Jest**. The Docker workf
 Prerequisites:
 
 - Repo secrets `DOCKER_USERNAME` and `DOCKER_PASSWORD`
-- A `Dockerfile` with a `production` stage (see Docker / Neon Local support on the sibling Docker PR if it is not on `main` yet)
+- `Dockerfile` with a `production` stage (present on `cursor/github-actions-ci-77b2`; also `npm start` for the image `CMD`)
 
-**UI (after the workflow file exists on the default branch):**
+**UI:**
 
 1. Open [Actions → Docker Build and Push](https://github.com/Maaz-Ahmed-Shaikh/acquisitions/actions/workflows/docker-build-and-push.yml)
 2. Choose **Run workflow**
-3. Select the branch (usually `main`), then **Run workflow**
+3. Select branch **`cursor/github-actions-ci-77b2`** (or `main` after merge), then **Run workflow**
 
-Until this file is merged to `main`, the Actions “Run workflow” dropdown may not list it from the default branch. Use the CLI against this branch instead:
+If the workflow is not listed in the Actions sidebar yet (only on a non-default branch), use the CLI:
 
 ```bash
 gh workflow run docker-build-and-push.yml --repo Maaz-Ahmed-Shaikh/acquisitions --ref cursor/github-actions-ci-77b2
 ```
-
-After merge, use `--ref main` (or pick `main` in the UI).
