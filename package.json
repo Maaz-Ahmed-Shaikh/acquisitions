@@ -15,7 +15,9 @@
     "#validations/*": "./src/validations/*"
   },
   "scripts": {
-    "dev": "node --watch src/index.js",
+    "dev": "node --env-file=.env.development --watch src/index.js",
+    "dev:docker": "bash ./docker.sh",
+    "start": "node src/index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -24,7 +26,8 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --config jest.config.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "prod:docker": "bash ./docker.sh"
   },
   "keywords": [],
   "author": "",

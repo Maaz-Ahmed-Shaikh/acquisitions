@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # Neon Local proxy for development
+  neon-local:
+    image: neondatabase/neon_local:latest
+    container_name: acquisitions-neon-local
+    ports:
+      - '${NEON_LOCAL_PORT:-5432}:5432'
+    env_file:
+      - .env.development
+    environment:
+      NEON_API_KEY: ${NEON_API_KEY}
+      NEON_PROJECT_ID: ${NEON_PROJECT_ID}
+      PARENT_BRANCH_ID: ${PARENT_BRANCH_ID:-main}
+    restart: unless-stopped
+    networks:
+      - acquisitions-dev
+
+  # Node.js application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: acquisitions-app-dev
+    ports:
+      - '${PORT:-3000}:3000'
+    env_file:
+      - .env.development
+    environment:
+      NODE_ENV: development
+      USE_NEON_LOCAL: 'true'
+      NEON_LOCAL_HOST: neon-local
+      DATABASE_URL: ${DATABASE_URL:-postgres://neon:npg@neon-local:5432/neondb?sslmode=require}
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+      - ./logs:/app/logs
+    depends_on:
+      - neon-local
+    restart: unless-stopped
+    networks:
+      - acquisitions-dev
+
+networks:
+  acquisitions-dev:
+    driver: bridge
