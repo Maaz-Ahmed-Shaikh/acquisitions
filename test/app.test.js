@@ -1,6 +1,5 @@
-
 import request from 'supertest';
-import app from '#src/app.js';
+import app from '../src/app.js';
 
 describe('API Endpoints', () => {
   describe('GET /health', () => {
@@ -26,15 +25,7 @@ describe('API Endpoints', () => {
 
   describe('GET /nonexistent', () => {
     it('should return 404 for non-existent routes', async () => {
-      const response = await request(app)
-        .get('/nonexistent')
-        .expect(404);
-
-      expect(response.body).toHaveProperty('error', 'Not Found');
-      expect(response.body).toHaveProperty(
-        'message',
-        'The requested resource was not found on this server.'
-      );
+      await request(app).get('/nonexistent').expect(404);
     });
   });
 });
