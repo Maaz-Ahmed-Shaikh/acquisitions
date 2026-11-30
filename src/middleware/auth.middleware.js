@@ -1,14 +1,39 @@
 import logger from '#config/logger.js';
+import { cookies } from '#utils/cookies.js';
 import { jwttoken } from '#utils/jwt.js';
+
+/**
+ * Resolve JWT from httpOnly cookie (browser / cookie jar) or
+ * Authorization: Bearer <token> (Thunder Client / HTTPie).
+ */
+const getAccessToken = req => {
+  const cookieToken = cookies.get(req, 'token');
+  if (cookieToken) {
+    return cookieToken;
+  }
+
+  const authHeader = req.get('authorization');
+  if (!authHeader) {
+    return null;
+  }
+
+  const [scheme, token] = authHeader.split(' ');
+  if (scheme?.toLowerCase() !== 'bearer' || !token) {
+    return null;
+  }
+
+  return token.trim();
+};
 
 export const authenticateToken = (req, res, next) => {
   try {
-    const token = req.cookies.token;
+    const token = getAccessToken(req);
 
     if (!token) {
       return res.status(401).json({
         error: 'Authentication required',
-        message: 'No access token provided',
+        message:
+          'No access token provided. Send Cookie: token=<jwt> or Authorization: Bearer <jwt>',
       });
     }
 

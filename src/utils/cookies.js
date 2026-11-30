@@ -1,10 +1,13 @@
+// Keep cookie lifetime aligned with JWT_EXPIRES_IN in jwt.js (1 day)
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export const cookies = {
   getOptions: () => ({
     httpOnly: true,
+    // Only require HTTPS cookies in production so localhost HTTP works
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    maxAge: 15 * 60 * 1000,
+    sameSite: 'lax',
+    maxAge: ONE_DAY_MS,
     path: '/',
   }),
 

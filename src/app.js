@@ -14,8 +14,13 @@ const app = express();
 // Security middleware
 app.use(helmet());
 
-// CORS middleware
-app.use(cors());
+// CORS middleware (credentials so browser clients can send the auth cookie)
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  })
+);
 
 // Body parser middleware
 app.use(express.json());
