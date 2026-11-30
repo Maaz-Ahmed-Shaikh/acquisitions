@@ -1,4 +1,3 @@
-
 import aj from '#config/arcjet.js';
 import logger from '#config/logger.js';
 import { slidingWindow } from '@arcjet/node';
@@ -57,7 +56,6 @@ const securityMiddleware = async (req, res, next) => {
 
     // Handle denied requests
     if (decision.isDenied()) {
-
       // Block bots
       if (decision.reason.isBot()) {
         logger.warn('Bot request blocked', {
@@ -117,7 +115,6 @@ const securityMiddleware = async (req, res, next) => {
 
     // Allow request
     return next();
-
   } catch (error) {
     logger.error('Arcjet middleware error:', error);
 

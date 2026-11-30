@@ -1,0 +1,82 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Jest
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      NODE_OPTIONS: --experimental-vm-modules
+      # Prefer repo secret; fall back to a local CI placeholder so unit tests can run without Neon.
+      DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://ci:ci@127.0.0.1:5432/acquisitions_test?sslmode=disable' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        id: test
+        run: npm test
+        continue-on-error: true
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo '## Test results'
+            echo ''
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Outcome | \`${{ steps.test.outcome }}\` |"
+            echo "| Node | 20 |"
+            echo "| NODE_ENV | \`$NODE_ENV\` |"
+            echo "| Coverage | uploaded when present under \`coverage/\` |"
+            echo ''
+            if [ -f coverage/coverage-summary.json ]; then
+              echo '### Coverage summary'
+              echo ''
+              echo '```json'
+              cat coverage/coverage-summary.json
+              echo '```'
+            elif [ -f coverage/lcov.info ]; then
+              echo 'Coverage report generated (see artifacts).'
+            else
+              echo '_No coverage summary file found._'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ github.run_id }}
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Annotate test failure
+        if: steps.test.outcome == 'failure'
+        run: |
+          echo "::error title=Tests failed::\`npm test\` failed. Check the job log and coverage artifact. Ensure DATABASE_URL is set (repo secret \`DATABASE_URL\` or the workflow placeholder)."
+          exit 1
