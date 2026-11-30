@@ -1,0 +1,93 @@
+name: Docker Build and Push
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-push:
+    name: Build & push multi-arch image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Detect Dockerfile production target
+        id: dockerfile
+        run: |
+          if [ ! -f Dockerfile ]; then
+            echo "::error title=Missing Dockerfile::No Dockerfile found. Merge Docker support (production target) before this workflow can build."
+            exit 1
+          fi
+          if grep -Eq '^FROM .+ AS production$' Dockerfile; then
+            echo "target=production" >> "$GITHUB_OUTPUT"
+            echo "Using Dockerfile target: production"
+          else
+            echo "target=" >> "$GITHUB_OUTPUT"
+            echo "No production stage found; building default final stage"
+          fi
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.DOCKER_USERNAME }}/acquisitions
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=prod-{{date 'YYYYMMDD-HHmmss'}}
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: ${{ steps.dockerfile.outputs.target }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo '## Docker image'
+            echo ''
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Image | \`${{ secrets.DOCKER_USERNAME }}/acquisitions\` |"
+            echo "| Target | \`${{ steps.dockerfile.outputs.target || 'default' }}\` |"
+            echo "| Platforms | \`linux/amd64\`, \`linux/arm64\` |"
+            echo "| Digest | \`${{ steps.build.outputs.digest }}\` |"
+            echo ''
+            echo '### Tags'
+            echo ''
+            echo '```'
+            echo '${{ steps.meta.outputs.tags }}'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,3 @@
-
 import express from 'express';
 import logger from '#config/logger.js';
 import helmet from 'helmet';
@@ -25,7 +24,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   morgan('combined', {
     stream: {
-      write: (message) => logger.info(message.trim()),
+      write: message => logger.info(message.trim()),
     },
   })
 );

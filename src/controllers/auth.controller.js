@@ -1,4 +1,3 @@
-
 import logger from '#config/logger.js';
 import { signupSchema } from '#validations/auth.validation.js';
 import { formatValidationError } from '#utils/format-validation-error.js';
