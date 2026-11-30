@@ -1,46 +1,49 @@
-# Local development: Express app + Neon Local proxy.
-# Neon Local creates an ephemeral branch from PARENT_BRANCH_ID and deletes it when the container stops.
-# Docs: https://neon.com/docs/local/neon-local
-#
-# Usage:
-#   cp .env.development.example .env.development   # fill in Neon API key, project, parent branch
-#   docker compose -f docker-compose.dev.yml --env-file .env.development up --build
-#
-# DATABASE_URL in .env.development must point at the neon-local service, e.g.:
-#   postgres://neon:npg@neon-local:5432/neondb?sslmode=require
+
+version: '3.8'
 
 services:
+  # Neon Local proxy for development
   neon-local:
     image: neondatabase/neon_local:latest
     container_name: acquisitions-neon-local
     ports:
-      - '${NEON_LOCAL_PORT:-5432}:5432'
+      - "${NEON_LOCAL_PORT:-5432}:5432"
+    env_file:
+      - .env.development
     environment:
       NEON_API_KEY: ${NEON_API_KEY}
       NEON_PROJECT_ID: ${NEON_PROJECT_ID}
-      PARENT_BRANCH_ID: ${PARENT_BRANCH_ID}
-    # Ephemeral branches are deleted on stop (Neon Local default DELETE_BRANCH=true).
-    # Do not mount .neon_local persistence if you want a fresh branch every `up`.
+      PARENT_BRANCH_ID: ${PARENT_BRANCH_ID:-main}
+    restart: unless-stopped
+    networks:
+      - acquisitions-dev
 
+  # Node.js application
   app:
     build:
       context: .
+      dockerfile: Dockerfile
       target: development
     container_name: acquisitions-app-dev
     ports:
-      - '${PORT:-3000}:3000'
+      - "${PORT:-3000}:3000"
     env_file:
       - .env.development
     environment:
       NODE_ENV: development
-      # Ensure serverless driver uses Neon Local HTTP (see src/config/database.js)
-      USE_NEON_LOCAL: 'true'
+      USE_NEON_LOCAL: "true"
       NEON_LOCAL_HOST: neon-local
-      # App DATABASE_URL must use the compose service hostname (not localhost)
       DATABASE_URL: ${DATABASE_URL:-postgres://neon:npg@neon-local:5432/neondb?sslmode=require}
     volumes:
-      # Hot-reload source without rebuilding the image
       - ./src:/app/src
+      - /app/node_modules
+      - ./logs:/app/logs
     depends_on:
       - neon-local
     restart: unless-stopped
+    networks:
+      - acquisitions-dev
+
+networks:
+  acquisitions-dev:
+    driver: bridge
