@@ -1,4 +1,3 @@
-
 import express from 'express';
 import logger from '#config/logger.js';
 import helmet from 'helmet';
@@ -8,6 +7,7 @@ import cookieParser from 'cookie-parser';
 
 import securityMiddleware from './middleware/security.middleware.js';
 import authRoutes from '#routes/auth.routes.js';
+import usersRoutes from '#routes/users.routes.js';
 
 const app = express();
 
@@ -25,7 +25,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   morgan('combined', {
     stream: {
-      write: (message) => logger.info(message.trim()),
+      write: message => logger.info(message.trim()),
     },
   })
 );
@@ -57,5 +57,8 @@ app.get('/api', (req, res) => {
 
 // Apply Arcjet security middleware to authentication routes
 app.use('/api/auth', securityMiddleware, authRoutes);
+
+// Authenticated user management routes
+app.use('/api/users', securityMiddleware, usersRoutes);
 
 export default app;
