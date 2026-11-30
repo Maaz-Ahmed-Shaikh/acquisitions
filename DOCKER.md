@@ -4,10 +4,10 @@ This app uses `@neondatabase/serverless` with Drizzle. **Development** talks to 
 
 ## How `DATABASE_URL` switches
 
-| Environment | Compose file | Env file | `DATABASE_URL` | Neon Local? |
-| --- | --- | --- | --- | --- |
-| Development | `docker-compose.dev.yml` | `.env.development` | `postgres://neon:npg@neon-local:5432/<dbname>?sslmode=require` | Yes (`USE_NEON_LOCAL=true`) |
-| Production | `docker-compose.prod.yml` | `.env.production` or host env | Neon Cloud URL (`*.neon.tech`) | No (`USE_NEON_LOCAL=false`) |
+| Environment | Compose file              | Env file                      | `DATABASE_URL`                                                 | Neon Local?                 |
+| ----------- | ------------------------- | ----------------------------- | -------------------------------------------------------------- | --------------------------- |
+| Development | `docker-compose.dev.yml`  | `.env.development`            | `postgres://neon:npg@neon-local:5432/<dbname>?sslmode=require` | Yes (`USE_NEON_LOCAL=true`) |
+| Production  | `docker-compose.prod.yml` | `.env.production` or host env | Neon Cloud URL (`*.neon.tech`)                                 | No (`USE_NEON_LOCAL=false`) |
 
 In development, `src/config/database.js` sets `neonConfig.fetchEndpoint`, `useSecureWebSocket=false`, and `poolQueryViaFetch=true` **only** when `USE_NEON_LOCAL=true`. Production leaves the serverless driver on its default Neon Cloud behavior.
 
@@ -102,12 +102,12 @@ Secrets are supplied only through environment variables / `env_file` — nothing
 
 ## Images & scripts
 
-| File | Role |
-| --- | --- |
-| `Dockerfile` | Multi-stage: `development` (`npm run dev`) and `production` (`npm start`) |
-| `docker-compose.dev.yml` | `app` + `neon-local` |
-| `docker-compose.prod.yml` | `app` only |
-| `docker.sh` | One-command helper: `./docker.sh dev` or `./docker.sh prod` (creates env from example on first run, then compose up + migrate in dev) |
+| File                      | Role                                                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `Dockerfile`              | Multi-stage: `development` (`npm run dev`) and `production` (`npm start`)                                                             |
+| `docker-compose.dev.yml`  | `app` + `neon-local`                                                                                                                  |
+| `docker-compose.prod.yml` | `app` only                                                                                                                            |
+| `docker.sh`               | One-command helper: `./docker.sh dev` or `./docker.sh prod` (creates env from example on first run, then compose up + migrate in dev) |
 
 `package.json` scripts:
 
