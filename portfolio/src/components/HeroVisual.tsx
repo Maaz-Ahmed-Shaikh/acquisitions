@@ -5,8 +5,8 @@ const nodes = [
   { label: 'CI', x: '38%', y: '16%' },
   { label: 'Docker', x: '64%', y: '24%' },
   { label: 'K8s', x: '78%', y: '48%' },
-  { label: 'Cloud', x: '52%', y: '68%' },
-  { label: 'API', x: '22%', y: '62%' },
+  { label: 'Cloud', x: '68%', y: '72%' },
+  { label: 'API', x: '18%', y: '58%' },
 ] as const
 
 export function HeroVisual() {
