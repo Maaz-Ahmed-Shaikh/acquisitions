@@ -53,8 +53,10 @@ npx vercel
 | Projects | `src/data/content.ts` → `projects` |
 | Timeline (edu / experience / training) | `src/data/content.ts` → `timeline` |
 | Resume PDF | Replace `public/Maaz_Ahmed_Shaikh_Resume.pdf` |
-| Photo | Replace `public/maaz-photo.jpg` |
 | K8s demo notes | `public/k8s-demo/README.md` |
+
+No personal photo is used — the hero uses an abstract monogram visual (`src/components/HeroVisual.tsx`).
+
 
 Theme preference is stored in `localStorage` under `maaz-portfolio-theme`.
 

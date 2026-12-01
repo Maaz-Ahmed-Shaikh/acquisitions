@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowDown, Download } from 'lucide-react'
 import { profile } from '../data/content'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { HeroVisual } from './HeroVisual'
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -131,20 +132,7 @@ export function Hero() {
             className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_30%_20%,var(--glow),transparent_55%)] blur-2xl"
             aria-hidden
           />
-          <div className="animate-float-soft relative overflow-hidden rounded-[1.75rem] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow)]">
-            <img
-              src={profile.photo}
-              alt="Maaz Ahmed Shaikh outdoors in a white shirt"
-              width={1080}
-              height={1080}
-              className="aspect-[4/5] w-full object-cover object-[center_18%] sm:aspect-square lg:aspect-[4/5]"
-              fetchPriority="high"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/55 via-transparent to-transparent"
-              aria-hidden
-            />
-          </div>
+          <HeroVisual />
         </motion.div>
       </div>
 

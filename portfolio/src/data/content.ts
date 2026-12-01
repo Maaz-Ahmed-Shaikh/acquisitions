@@ -4,7 +4,6 @@ export const profile = {
   github: 'https://github.com/Maaz-Ahmed-Shaikh',
   linkedin: 'https://www.linkedin.com/in/maaz-shaikh-90829532b',
   resume: '/Maaz_Ahmed_Shaikh_Resume.pdf',
-  photo: '/maaz-photo.jpg',
   roles: [
     'Aspiring Cloud Engineer',
     'DevOps Engineer',
