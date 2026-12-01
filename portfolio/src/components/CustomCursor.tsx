@@ -1,54 +1,56 @@
-import { useEffect, useState } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { useEffect, useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false)
-  const [hovering, setHovering] = useState(false)
-  const x = useMotionValue(-100)
-  const y = useMotionValue(-100)
-  const springX = useSpring(x, { stiffness: 420, damping: 32, mass: 0.4 })
-  const springY = useSpring(y, { stiffness: 420, damping: 32, mass: 0.4 })
+  const [enabled, setEnabled] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const springX = useSpring(x, { stiffness: 420, damping: 32, mass: 0.4 });
+  const springY = useSpring(y, { stiffness: 420, damping: 32, mass: 0.4 });
 
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const mq = window.matchMedia('(pointer: fine)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const sync = () => setEnabled(mq.matches && !reduce.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    reduce.addEventListener('change', sync)
+    const sync = () => setEnabled(mq.matches && !reduce.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    reduce.addEventListener('change', sync);
     return () => {
-      mq.removeEventListener('change', sync)
-      reduce.removeEventListener('change', sync)
-    }
-  }, [])
+      mq.removeEventListener('change', sync);
+      reduce.removeEventListener('change', sync);
+    };
+  }, []);
 
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled) return;
 
-    document.documentElement.classList.add('custom-cursor-active')
+    document.documentElement.classList.add('custom-cursor-active');
 
     const onMove = (event: MouseEvent) => {
-      x.set(event.clientX)
-      y.set(event.clientY)
-    }
+      x.set(event.clientX);
+      y.set(event.clientY);
+    };
 
     const onOver = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null
-      const interactive = target?.closest('a, button, input, textarea, [role="button"], [role="tab"]')
-      setHovering(Boolean(interactive))
-    }
+      const target = event.target as HTMLElement | null;
+      const interactive = target?.closest(
+        'a, button, input, textarea, [role="button"], [role="tab"]'
+      );
+      setHovering(Boolean(interactive));
+    };
 
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mouseover', onOver)
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseover', onOver);
     return () => {
-      document.documentElement.classList.remove('custom-cursor-active')
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mouseover', onOver)
-    }
-  }, [enabled, x, y])
+      document.documentElement.classList.remove('custom-cursor-active');
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseover', onOver);
+    };
+  }, [enabled, x, y]);
 
-  if (!enabled) return null
+  if (!enabled) return null;
 
   return (
     <motion.div
@@ -67,5 +69,5 @@ export function CustomCursor() {
         }`}
       />
     </motion.div>
-  )
+  );
 }

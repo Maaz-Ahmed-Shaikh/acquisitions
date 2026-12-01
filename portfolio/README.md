@@ -45,18 +45,17 @@ npx vercel
 
 ## Updating content
 
-| What | Where |
-| --- | --- |
-| Name, links, roles, intro | `src/data/content.ts` → `profile` |
-| About copy | `src/data/content.ts` → `about` |
-| Skill levels / categories | `src/data/content.ts` → `skillCategories` |
-| Projects | `src/data/content.ts` → `projects` |
-| Timeline (edu / experience / training) | `src/data/content.ts` → `timeline` |
-| Resume PDF | Replace `public/Maaz_Ahmed_Shaikh_Resume.pdf` |
-| K8s demo notes | `public/k8s-demo/README.md` |
+| What                                   | Where                                         |
+| -------------------------------------- | --------------------------------------------- |
+| Name, links, roles, intro              | `src/data/content.ts` → `profile`             |
+| About copy                             | `src/data/content.ts` → `about`               |
+| Skill levels / categories              | `src/data/content.ts` → `skillCategories`     |
+| Projects                               | `src/data/content.ts` → `projects`            |
+| Timeline (edu / experience / training) | `src/data/content.ts` → `timeline`            |
+| Resume PDF                             | Replace `public/Maaz_Ahmed_Shaikh_Resume.pdf` |
+| K8s demo notes                         | `public/k8s-demo/README.md`                   |
 
 No personal photo is used — the hero uses an abstract monogram visual (`src/components/HeroVisual.tsx`).
-
 
 Theme preference is stored in `localStorage` under `maaz-portfolio-theme`.
 

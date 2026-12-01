@@ -2,7 +2,14 @@ import js from '@eslint/js';
 
 export default [
   {
-    ignores: ['node_modules/**', 'coverage/**', 'logs/**', 'drizzle/**'],
+    ignores: [
+      'node_modules/**',
+      'coverage/**',
+      'logs/**',
+      'drizzle/**',
+      // Separate Vite/React app; linted by its own tooling
+      'portfolio/**',
+    ],
   },
   js.configs.recommended,
   {

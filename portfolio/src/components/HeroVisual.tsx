@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion } from 'framer-motion';
 
 const nodes = [
   { label: 'Git', x: '12%', y: '22%' },
@@ -7,7 +7,7 @@ const nodes = [
   { label: 'K8s', x: '78%', y: '48%' },
   { label: 'Cloud', x: '68%', y: '72%' },
   { label: 'API', x: '18%', y: '58%' },
-] as const
+] as const;
 
 export function HeroVisual() {
   return (
@@ -24,7 +24,11 @@ export function HeroVisual() {
           }}
         />
 
-        <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 500" fill="none">
+        <svg
+          className="absolute inset-0 h-full w-full opacity-40"
+          viewBox="0 0 400 500"
+          fill="none"
+        >
           <path
             d="M60 120 C140 80, 220 90, 280 140 S360 260, 300 320 S160 380, 100 300 S20 180, 60 120"
             stroke="var(--accent)"
@@ -43,7 +47,13 @@ export function HeroVisual() {
             [280, 140],
             [300, 320],
           ].map(([cx, cy]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" fill="var(--accent)" />
+            <circle
+              key={`${cx}-${cy}`}
+              cx={cx}
+              cy={cy}
+              r="4"
+              fill="var(--accent)"
+            />
           ))}
         </svg>
 
@@ -68,10 +78,14 @@ export function HeroVisual() {
               MS
             </span>
           </div>
-          <p className="font-display text-lg font-semibold text-[var(--text)]">Maaz Ahmed Shaikh</p>
-          <p className="text-sm text-[var(--text-muted)]">Cloud · DevOps · Backend</p>
+          <p className="font-display text-lg font-semibold text-[var(--text)]">
+            Maaz Ahmed Shaikh
+          </p>
+          <p className="text-sm text-[var(--text-muted)]">
+            Cloud · DevOps · Backend
+          </p>
         </div>
       </div>
     </div>
-  )
+  );
 }

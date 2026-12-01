@@ -1,23 +1,23 @@
-import { useMemo, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
-import { projects, type Project } from '../data/content'
-import { GitHubIcon } from './BrandIcons'
+import { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+import { projects, type Project } from '../data/content';
+import { GitHubIcon } from './BrandIcons';
 
 const filters = [
   { id: 'all', label: 'All' },
   { id: 'backend', label: 'Backend' },
   { id: 'devops', label: 'DevOps' },
   { id: 'demo', label: 'Demo' },
-] as const
+] as const;
 
-type FilterId = (typeof filters)[number]['id']
+type FilterId = (typeof filters)[number]['id'];
 
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex h-full flex-col rounded-3xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow)] sm:p-7">
       <div className="flex flex-wrap items-center gap-2">
-        {project.tags.map((tag) => (
+        {project.tags.map(tag => (
           <span
             key={tag}
             className="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]"
@@ -35,7 +35,9 @@ function ProjectCard({ project }: { project: Project }) {
       <h3 className="font-display mt-4 text-2xl font-bold tracking-tight text-[var(--text)]">
         {project.title}
       </h3>
-      <p className="mt-1 text-sm font-medium text-[var(--accent)]">{project.subtitle}</p>
+      <p className="mt-1 text-sm font-medium text-[var(--accent)]">
+        {project.subtitle}
+      </p>
 
       <div className="mt-5 space-y-4 text-sm leading-relaxed text-[var(--text-muted)]">
         <p>
@@ -49,16 +51,19 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <ul className="mt-5 space-y-2 text-sm text-[var(--text-muted)]">
-        {project.features.map((feature) => (
+        {project.features.map(feature => (
           <li key={feature} className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden />
+            <span
+              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+              aria-hidden
+            />
             <span>{feature}</span>
           </li>
         ))}
       </ul>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        {project.tech.map((tech) => (
+        {project.tech.map(tech => (
           <span
             key={tech}
             className="rounded-lg bg-[var(--bg-soft)] px-2.5 py-1 text-xs font-medium text-[var(--text)]"
@@ -69,7 +74,9 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       {project.demoNote && (
-        <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">{project.demoNote}</p>
+        <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+          {project.demoNote}
+        </p>
       )}
 
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
@@ -95,15 +102,16 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
     </article>
-  )
+  );
 }
 
 export function Projects() {
-  const [filter, setFilter] = useState<FilterId>('all')
+  const [filter, setFilter] = useState<FilterId>('all');
   const filtered = useMemo(
-    () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
-    [filter],
-  )
+    () =>
+      filter === 'all' ? projects : projects.filter(p => p.category === filter),
+    [filter]
+  );
 
   return (
     <section
@@ -136,8 +144,8 @@ export function Projects() {
             role="group"
             aria-label="Filter projects"
           >
-            {filters.map((item) => {
-              const selected = item.id === filter
+            {filters.map(item => {
+              const selected = item.id === filter;
               return (
                 <button
                   key={item.id}
@@ -152,14 +160,14 @@ export function Projects() {
                 >
                   {item.label}
                 </button>
-              )
+              );
             })}
           </div>
         </motion.div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {filtered.map(project => (
               <motion.div
                 key={project.id}
                 layout
@@ -175,5 +183,5 @@ export function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }

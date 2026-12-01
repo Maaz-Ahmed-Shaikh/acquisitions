@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowDown, Download } from 'lucide-react'
-import { profile } from '../data/content'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
-import { HeroVisual } from './HeroVisual'
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDown, Download } from 'lucide-react';
+import { profile } from '../data/content';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { HeroVisual } from './HeroVisual';
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setRoleIndex((i) => (i + 1) % profile.roles.length)
-    }, 2800)
-    return () => window.clearInterval(id)
-  }, [])
+      setRoleIndex(i => (i + 1) % profile.roles.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
     <section
@@ -21,7 +21,10 @@ export function Hero() {
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-20"
       aria-labelledby="hero-heading"
     >
-      <div className="pointer-events-none absolute inset-0 grid-fade opacity-60" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 grid-fade opacity-60"
+        aria-hidden
+      />
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-24 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-12">
         <div>
@@ -145,5 +148,5 @@ export function Hero() {
         <ArrowDown size={16} className="animate-bounce" aria-hidden />
       </a>
     </section>
-  )
+  );
 }

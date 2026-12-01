@@ -1,53 +1,59 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { motion } from 'framer-motion'
-import { Mail, Send } from 'lucide-react'
-import { contactClosing, profile } from '../data/content'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Send } from 'lucide-react';
+import { contactClosing, profile } from '../data/content';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
 type FormState = {
-  name: string
-  email: string
-  message: string
-}
+  name: string;
+  email: string;
+  message: string;
+};
 
-type FormErrors = Partial<Record<keyof FormState, string>>
+type FormErrors = Partial<Record<keyof FormState, string>>;
 
 function validate(values: FormState): FormErrors {
-  const errors: FormErrors = {}
-  if (!values.name.trim()) errors.name = 'Please enter your name.'
+  const errors: FormErrors = {};
+  if (!values.name.trim()) errors.name = 'Please enter your name.';
   if (!values.email.trim()) {
-    errors.email = 'Please enter your email.'
+    errors.email = 'Please enter your email.';
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = 'Enter a valid email address.'
+    errors.email = 'Enter a valid email address.';
   }
   if (!values.message.trim() || values.message.trim().length < 10) {
-    errors.message = 'Message should be at least 10 characters.'
+    errors.message = 'Message should be at least 10 characters.';
   }
-  return errors
+  return errors;
 }
 
 export function Contact() {
-  const [values, setValues] = useState<FormState>({ name: '', email: '', message: '' })
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [status, setStatus] = useState<'idle' | 'ready'>('idle')
+  const [values, setValues] = useState<FormState>({
+    name: '',
+    email: '',
+    message: '',
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<'idle' | 'ready'>('idle');
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const nextErrors = validate(values)
-    setErrors(nextErrors)
+    event.preventDefault();
+    const nextErrors = validate(values);
+    setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      setStatus('idle')
-      return
+      setStatus('idle');
+      return;
     }
 
-    const subject = encodeURIComponent(`Portfolio contact from ${values.name.trim()}`)
+    const subject = encodeURIComponent(
+      `Portfolio contact from ${values.name.trim()}`
+    );
     const body = encodeURIComponent(
-      `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`,
-    )
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setStatus('ready')
-  }
+      `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setStatus('ready');
+  };
 
   return (
     <section
@@ -88,7 +94,9 @@ export function Contact() {
               className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-4 transition hover:border-[var(--accent)]"
             >
               <Mail className="text-[var(--accent)]" size={18} aria-hidden />
-              <span className="text-sm text-[var(--text)] break-all">{profile.email}</span>
+              <span className="text-sm text-[var(--text)] break-all">
+                {profile.email}
+              </span>
             </a>
             <a
               href={profile.linkedin}
@@ -121,37 +129,51 @@ export function Contact() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block text-sm">
-                <span className="mb-2 block font-medium text-[var(--text)]">Name</span>
+                <span className="mb-2 block font-medium text-[var(--text)]">
+                  Name
+                </span>
                 <input
                   name="name"
                   autoComplete="name"
                   value={values.name}
-                  onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                  onChange={e =>
+                    setValues(v => ({ ...v, name: e.target.value }))
+                  }
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'name-error' : undefined}
                 />
                 {errors.name && (
-                  <span id="name-error" className="mt-1.5 block text-xs text-[var(--warm)]">
+                  <span
+                    id="name-error"
+                    className="mt-1.5 block text-xs text-[var(--warm)]"
+                  >
                     {errors.name}
                   </span>
                 )}
               </label>
 
               <label className="block text-sm">
-                <span className="mb-2 block font-medium text-[var(--text)]">Email</span>
+                <span className="mb-2 block font-medium text-[var(--text)]">
+                  Email
+                </span>
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
                   value={values.email}
-                  onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+                  onChange={e =>
+                    setValues(v => ({ ...v, email: e.target.value }))
+                  }
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                 />
                 {errors.email && (
-                  <span id="email-error" className="mt-1.5 block text-xs text-[var(--warm)]">
+                  <span
+                    id="email-error"
+                    className="mt-1.5 block text-xs text-[var(--warm)]"
+                  >
                     {errors.email}
                   </span>
                 )}
@@ -159,18 +181,25 @@ export function Contact() {
             </div>
 
             <label className="mt-5 block text-sm">
-              <span className="mb-2 block font-medium text-[var(--text)]">Message</span>
+              <span className="mb-2 block font-medium text-[var(--text)]">
+                Message
+              </span>
               <textarea
                 name="message"
                 rows={5}
                 value={values.message}
-                onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
+                onChange={e =>
+                  setValues(v => ({ ...v, message: e.target.value }))
+                }
                 className="w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'message-error' : undefined}
               />
               {errors.message && (
-                <span id="message-error" className="mt-1.5 block text-xs text-[var(--warm)]">
+                <span
+                  id="message-error"
+                  className="mt-1.5 block text-xs text-[var(--warm)]"
+                >
                   {errors.message}
                 </span>
               )}
@@ -194,5 +223,5 @@ export function Contact() {
         </div>
       </div>
     </section>
-  )
+  );
 }

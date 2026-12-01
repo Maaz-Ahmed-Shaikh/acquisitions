@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Moon, Sun, X } from 'lucide-react'
-import type { Theme } from '../hooks/useTheme'
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import type { Theme } from '../hooks/useTheme';
 
 const links = [
   { href: '#about', label: 'About' },
@@ -10,30 +10,30 @@ const links = [
   { href: '#pipeline', label: 'Workflow' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
-]
+];
 
 type Props = {
-  theme: Theme
-  onToggleTheme: () => void
-}
+  theme: Theme;
+  onToggleTheme: () => void;
+};
 
 export function Navbar({ theme, onToggleTheme }: Props) {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+      document.body.style.overflow = '';
+    };
+  }, [open]);
 
   return (
     <header
@@ -53,7 +53,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
         </a>
 
         <ul className="hidden items-center gap-7 md:flex">
-          {links.map((link) => (
+          {links.map(link => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -70,7 +70,11 @@ export function Navbar({ theme, onToggleTheme }: Props) {
             type="button"
             onClick={onToggleTheme}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text)] transition hover:border-[var(--border-strong)] hover:bg-[var(--accent-soft)]"
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={
+              theme === 'dark'
+                ? 'Switch to light theme'
+                : 'Switch to dark theme'
+            }
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -81,7 +85,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen(v => !v)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -98,7 +102,7 @@ export function Navbar({ theme, onToggleTheme }: Props) {
             className="border-t border-[var(--border)] md:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 py-4">
-              {links.map((link) => (
+              {links.map(link => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -114,5 +118,5 @@ export function Navbar({ theme, onToggleTheme }: Props) {
         )}
       </AnimatePresence>
     </header>
-  )
+  );
 }

@@ -12,7 +12,7 @@ export const profile = {
   tagline: 'I Build, Automate & Deploy Scalable Applications.',
   intro:
     'Aspiring Cloud / DevOps engineer focused on containerized backends, CI/CD, and cloud-native delivery — turning ideas into reliable, shippable systems.',
-}
+};
 
 export const about = {
   paragraphs: [
@@ -25,15 +25,15 @@ export const about = {
     { label: 'Location', value: 'Bengaluru, India' },
     { label: 'Open to', value: 'Intern / Junior roles' },
   ],
-}
+};
 
-export type Skill = { name: string; level: number }
+export type Skill = { name: string; level: number };
 
 export type SkillCategory = {
-  id: string
-  title: string
-  skills: Skill[]
-}
+  id: string;
+  title: string;
+  skills: Skill[];
+};
 
 /** Edit levels (0–100) to keep the Skills section accurate. */
 export const skillCategories: SkillCategory[] = [
@@ -91,22 +91,22 @@ export const skillCategories: SkillCategory[] = [
       { name: 'OWASP Dependency-Check', level: 62 },
     ],
   },
-]
+];
 
 export type Project = {
-  id: string
-  title: string
-  subtitle: string
-  tags: string[]
-  category: 'backend' | 'devops' | 'demo'
-  problem: string
-  solution: string
-  features: string[]
-  tech: string[]
-  github: string
-  live?: string
-  demoNote?: string
-}
+  id: string;
+  title: string;
+  subtitle: string;
+  tags: string[];
+  category: 'backend' | 'devops' | 'demo';
+  problem: string;
+  solution: string;
+  features: string[];
+  tech: string[];
+  github: string;
+  live?: string;
+  demoNote?: string;
+};
 
 export const projects: Project[] = [
   {
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     demoNote:
       'Demo architecture documented in this portfolio — not a standalone public repository.',
   },
-]
+];
 
 export const pipelineSteps = [
   { id: 'github', label: 'GitHub', detail: 'Source of truth' },
@@ -200,17 +200,17 @@ export const pipelineSteps = [
   { id: 'docker', label: 'Docker', detail: 'Immutable images' },
   { id: 'registry', label: 'Registry', detail: 'Versioned artifacts' },
   { id: 'k8s', label: 'K8s / Cloud', detail: 'Deploy & observe' },
-] as const
+] as const;
 
 export type TimelineItem = {
-  id: string
-  type: 'education' | 'experience' | 'training'
-  title: string
-  org: string
-  location?: string
-  period: string
-  description: string[]
-}
+  id: string;
+  type: 'education' | 'experience' | 'training';
+  title: string;
+  org: string;
+  location?: string;
+  period: string;
+  description: string[];
+};
 
 export const timeline: TimelineItem[] = [
   {
@@ -266,7 +266,7 @@ export const timeline: TimelineItem[] = [
       'Hands-on training covering generative AI integration patterns for Android applications.',
     ],
   },
-]
+];
 
 export const contactClosing =
-  'If you are hiring for cloud, DevOps, or backend roles — or want to talk systems — I would be glad to connect.'
+  'If you are hiring for cloud, DevOps, or backend roles — or want to talk systems — I would be glad to connect.';

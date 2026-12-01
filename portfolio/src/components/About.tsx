@@ -1,9 +1,13 @@
-import { motion } from 'framer-motion'
-import { about } from '../data/content'
+import { motion } from 'framer-motion';
+import { about } from '../data/content';
 
 export function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 py-24 sm:py-28" aria-labelledby="about-heading">
+    <section
+      id="about"
+      className="relative scroll-mt-24 py-24 sm:py-28"
+      aria-labelledby="about-heading"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -30,7 +34,7 @@ export function About() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="space-y-5 text-[1.05rem] leading-relaxed text-[var(--text-muted)]"
           >
-            {about.paragraphs.map((p) => (
+            {about.paragraphs.map(p => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
           </motion.div>
@@ -42,7 +46,7 @@ export function About() {
             transition={{ duration: 0.5, delay: 0.12 }}
             className="grid gap-3 self-start sm:grid-cols-3 lg:grid-cols-1"
           >
-            {about.highlights.map((item) => (
+            {about.highlights.map(item => (
               <li
                 key={item.label}
                 className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition hover:border-[var(--border-strong)] hover:shadow-[var(--shadow)]"
@@ -59,5 +63,5 @@ export function About() {
         </div>
       </div>
     </section>
-  )
+  );
 }

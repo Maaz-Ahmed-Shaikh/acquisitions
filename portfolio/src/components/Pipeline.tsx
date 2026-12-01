@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
-import { Cloud, Container, GitBranch, Package, Workflow } from 'lucide-react'
-import { pipelineSteps } from '../data/content'
+import { motion } from 'framer-motion';
+import { Cloud, Container, GitBranch, Package, Workflow } from 'lucide-react';
+import { pipelineSteps } from '../data/content';
 
 const icons = {
   github: GitBranch,
@@ -8,7 +8,7 @@ const icons = {
   docker: Container,
   registry: Package,
   k8s: Cloud,
-} as const
+} as const;
 
 export function Pipeline() {
   return (
@@ -47,7 +47,7 @@ export function Pipeline() {
 
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
             {pipelineSteps.map((step, index) => {
-              const Icon = icons[step.id]
+              const Icon = icons[step.id];
               return (
                 <motion.li
                   key={step.id}
@@ -59,25 +59,29 @@ export function Pipeline() {
                 >
                   <div
                     className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    style={{ animation: `pipeline-pulse 2.8s ease-in-out ${index * 0.35}s infinite` }}
+                    style={{
+                      animation: `pipeline-pulse 2.8s ease-in-out ${index * 0.35}s infinite`,
+                    }}
                   >
                     <Icon size={22} aria-hidden />
                   </div>
                   <p className="font-display text-base font-semibold text-[var(--text)]">
                     {step.label}
                   </p>
-                  <p className="mt-1 text-sm text-[var(--text-muted)]">{step.detail}</p>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">
+                    {step.detail}
+                  </p>
                   {index < pipelineSteps.length - 1 && (
                     <span className="mt-3 block text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent)] lg:hidden">
                       next →
                     </span>
                   )}
                 </motion.li>
-              )
+              );
             })}
           </ol>
         </div>
       </div>
     </section>
-  )
+  );
 }

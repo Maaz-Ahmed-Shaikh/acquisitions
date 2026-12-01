@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion'
-import { timeline } from '../data/content'
+import { motion } from 'framer-motion';
+import { timeline } from '../data/content';
 
 const typeLabel = {
   experience: 'Experience',
   education: 'Education',
   training: 'Training',
-} as const
+} as const;
 
 export function Experience() {
   return (
@@ -48,19 +48,23 @@ export function Experience() {
                 aria-hidden
               />
               <div className="pt-1">
-                <p className="text-sm font-semibold text-[var(--accent)]">{item.period}</p>
+                <p className="text-sm font-semibold text-[var(--accent)]">
+                  {item.period}
+                </p>
                 <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   {typeLabel[item.type]}
                 </p>
               </div>
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-6">
-                <h3 className="font-display text-xl font-bold text-[var(--text)]">{item.title}</h3>
+                <h3 className="font-display text-xl font-bold text-[var(--text)]">
+                  {item.title}
+                </h3>
                 <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
                   {item.org}
                   {item.location ? ` · ${item.location}` : ''}
                 </p>
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {item.description.map((line) => (
+                  {item.description.map(line => (
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
@@ -70,5 +74,5 @@ export function Experience() {
         </ol>
       </div>
     </section>
-  )
+  );
 }

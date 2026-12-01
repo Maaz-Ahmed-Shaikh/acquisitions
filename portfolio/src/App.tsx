@@ -1,18 +1,18 @@
-import { About } from './components/About'
-import { BackToTop } from './components/BackToTop'
-import { Contact } from './components/Contact'
-import { CustomCursor } from './components/CustomCursor'
-import { Experience } from './components/Experience'
-import { Footer } from './components/Footer'
-import { Hero } from './components/Hero'
-import { Navbar } from './components/Navbar'
-import { Pipeline } from './components/Pipeline'
-import { Projects } from './components/Projects'
-import { Skills } from './components/Skills'
-import { useTheme } from './hooks/useTheme'
+import { About } from './components/About';
+import { BackToTop } from './components/BackToTop';
+import { Contact } from './components/Contact';
+import { CustomCursor } from './components/CustomCursor';
+import { Experience } from './components/Experience';
+import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { Navbar } from './components/Navbar';
+import { Pipeline } from './components/Pipeline';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
+import { useTheme } from './hooks/useTheme';
 
 export default function App() {
-  const { theme, toggle } = useTheme()
+  const { theme, toggle } = useTheme();
 
   return (
     <div className="atmosphere min-h-screen">
@@ -36,5 +36,5 @@ export default function App() {
       <Footer />
       <BackToTop />
     </div>
-  )
+  );
 }

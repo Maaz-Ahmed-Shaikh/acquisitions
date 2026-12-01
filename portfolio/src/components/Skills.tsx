@@ -1,16 +1,20 @@
-import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
-import { skillCategories } from '../data/content'
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { skillCategories } from '../data/content';
 
 export function Skills() {
-  const [active, setActive] = useState(skillCategories[0]?.id ?? 'cloud')
+  const [active, setActive] = useState(skillCategories[0]?.id ?? 'cloud');
   const category = useMemo(
-    () => skillCategories.find((c) => c.id === active) ?? skillCategories[0],
-    [active],
-  )
+    () => skillCategories.find(c => c.id === active) ?? skillCategories[0],
+    [active]
+  );
 
   return (
-    <section id="skills" className="relative scroll-mt-24 py-24 sm:py-28" aria-labelledby="skills-heading">
+    <section
+      id="skills"
+      className="relative scroll-mt-24 py-24 sm:py-28"
+      aria-labelledby="skills-heading"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -29,7 +33,8 @@ export function Skills() {
             Tools I use to ship and operate systems.
           </h2>
           <p className="mt-4 text-[var(--text-muted)]">
-            Levels are editable honesty markers — strength from recent projects, not certificates.
+            Levels are editable honesty markers — strength from recent projects,
+            not certificates.
           </p>
         </motion.div>
 
@@ -38,8 +43,8 @@ export function Skills() {
           role="tablist"
           aria-label="Skill categories"
         >
-          {skillCategories.map((cat) => {
-            const selected = cat.id === active
+          {skillCategories.map(cat => {
+            const selected = cat.id === active;
             return (
               <button
                 key={cat.id}
@@ -57,7 +62,7 @@ export function Skills() {
               >
                 {cat.title}
               </button>
-            )
+            );
           })}
         </div>
 
@@ -77,16 +82,27 @@ export function Skills() {
               className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition hover:border-[var(--border-strong)]"
             >
               <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="font-medium text-[var(--text)]">{skill.name}</span>
-                <span className="text-sm tabular-nums text-[var(--text-muted)]">{skill.level}%</span>
+                <span className="font-medium text-[var(--text)]">
+                  {skill.name}
+                </span>
+                <span className="text-sm tabular-nums text-[var(--text-muted)]">
+                  {skill.level}%
+                </span>
               </div>
-              <div className="skill-track h-2 overflow-hidden rounded-full" aria-hidden>
+              <div
+                className="skill-track h-2 overflow-hidden rounded-full"
+                aria-hidden
+              >
                 <motion.div
                   className="skill-fill h-full rounded-full"
                   initial={{ width: 0 }}
                   whileInView={{ width: `${skill.level}%` }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: index * 0.04, ease: 'easeOut' }}
+                  transition={{
+                    duration: 0.8,
+                    delay: index * 0.04,
+                    ease: 'easeOut',
+                  }}
                 />
               </div>
             </div>
@@ -94,5 +110,5 @@ export function Skills() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

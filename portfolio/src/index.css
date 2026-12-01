@@ -96,16 +96,32 @@ body {
 .atmosphere {
   background:
     radial-gradient(ellipse 80% 55% at 15% -10%, var(--glow), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(228, 165, 116, 0.1), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(61, 214, 195, 0.06), transparent 55%),
+    radial-gradient(
+      ellipse 60% 45% at 90% 10%,
+      rgba(228, 165, 116, 0.1),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 50% 100%,
+      rgba(61, 214, 195, 0.06),
+      transparent 55%
+    ),
     var(--bg);
 }
 
 .light .atmosphere {
   background:
     radial-gradient(ellipse 80% 55% at 15% -10%, var(--glow), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(196, 122, 69, 0.1), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 70% 90%, rgba(15, 143, 130, 0.08), transparent 55%),
+    radial-gradient(
+      ellipse 60% 45% at 90% 10%,
+      rgba(196, 122, 69, 0.1),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 70% 90%,
+      rgba(15, 143, 130, 0.08),
+      transparent 55%
+    ),
     linear-gradient(180deg, #f7f4ed 0%, #f4f1ea 40%, #efe9de 100%);
 }
 
@@ -122,7 +138,11 @@ body {
 }
 
 .skill-fill {
-  background: linear-gradient(90deg, var(--accent-deep, #1aa894), var(--accent));
+  background: linear-gradient(
+    90deg,
+    var(--accent-deep, #1aa894),
+    var(--accent)
+  );
 }
 
 .light .skill-fill {
